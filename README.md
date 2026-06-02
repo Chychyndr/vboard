@@ -1,53 +1,46 @@
-# VBoard: Hand-Tracked Virtual Whiteboard
+# VBoard
 
-A highly optimized, zero-latency virtual whiteboard using OpenCV and MediaPipe. 
-Draw in the air with your index finger, erase with two fingers. Built with a focus on clean architecture, stable FPS, and real-time performance.
+VBoard is a small webcam whiteboard. Raise your index finger to draw. Raise index + middle fingers together to erase. The eraser uses a fast two-frame activation with a stricter gesture check.
 
 ## Run
 
-Install dependencies:
-
 ```bash
-pip install opencv-python mediapipe numpy
+uv sync
+uv run python cam_draw.py
 ```
 
-Then run:
+On Windows you can also run:
 
-```bash
-python cam_draw.py
+```bat
+run.bat
 ```
-
-If you use Conda:
-
-```bash
-conda activate whiteboard
-python cam_draw.py
-```
-
-The MediaPipe model is downloaded automatically if `hand_landmarker.task` is missing.
-
-On Linux, run it from a normal terminal if the OpenCV window does not open from VS Code.
 
 ## Controls
-some of this was deleted and cooming soon
-- `1`-`5` - change color
+
+- `1-5` - change color
 - `[` / `]` - brush size
 - `,` / `.` - eraser size
-- `c` - clear canvas
-- `s` - save canvas to `captures/`
-- `Tab` - toggle HUD
-- `h` - help
-- `d` - debug panel
-- `l` - landmarks
-- `q` or `Esc` - quit
- 
-
-## Architecture & Performance
-- **State Management:** Canvas, colors, and brush properties are encapsulated in a `WhiteboardState` class, removing all global variables.
-- **Hardware Optimization:** Uses `MJPG` fourcc format to bypass USB bandwidth bottlenecks on Linux, ensuring stable 30 FPS even on basic webcams.
-- **Vectorized Smoothing:** Uses NumPy array operations instead of naive tuple math for zero-jitter cursor tracking.
-- **Configurable:** All magic numbers (thresholds, gaps, alpha/beta) are exposed at the top of the file for easy tuning.
+- `C` - clear canvas
+- `S` - save canvas and current view to `captures/`
+- `F` - fullscreen
+- `H` - help
+- `D` - debug info
+- `L` - hand landmarks
+- `Q` or `Esc` - quit
 
 ## Notes
 
-Good lighting matters. Weak webcams may drop FPS in dark rooms because of auto exposure. Keep the hand near the center of the frame for best tracking.
+If the eraser is still too slow or too sensitive, tune these constants in `cam_draw.py`:
+
+```python
+ERASE_ENTER_FRAMES = 2
+ERASE_TIP_MAX_DISTANCE = 0.170
+ERASE_TIP_Y_MAX_DELTA = 0.105
+```
+
+The script supports both MediaPipe APIs:
+
+- old `mp.solutions.hands`
+- new `mediapipe.tasks` / `HandLandmarker`
+
+If the new API is used, the script downloads `hand_landmarker.task` into the `models` folder on first run.

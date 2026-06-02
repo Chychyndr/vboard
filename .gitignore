@@ -1,6 +1,5 @@
+.venv/
 __pycache__/
-.matplotlib-cache/
-.vscode/
-.codex
-*.task
+*.pyc
 captures/
+models/
