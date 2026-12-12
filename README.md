@@ -43,4 +43,10 @@ The script supports both MediaPipe APIs:
 - old `mp.solutions.hands`
 - new `mediapipe.tasks` / `HandLandmarker`
 
-If the new API is used, the script downloads `hand_landmarker.task` into the `models` folder on first run.
+The Tasks API uses the bundled `hand_landmarker.task` model when available. If neither a local model in `models/` nor the bundled model is available, the script downloads the official MediaPipe model on first run.
+
+## Requirements
+
+- Python 3.10–3.12
+- [uv](https://docs.astral.sh/uv/)
+- A webcam
