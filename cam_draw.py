@@ -123,6 +123,10 @@ def ensure_hand_landmarker_model() -> Path:
     if MODEL_PATH.exists() and MODEL_PATH.stat().st_size > 1_000_000:
         return MODEL_PATH
 
+    bundled_model = BASE_DIR / "hand_landmarker.task"
+    if bundled_model.is_file() and bundled_model.stat().st_size > 1_000_000:
+        return bundled_model
+
     MODEL_DIR.mkdir(exist_ok=True)
     print("[INFO] Downloading MediaPipe hand model on first run...")
     try:
