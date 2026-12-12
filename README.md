@@ -50,3 +50,5 @@ The Tasks API uses the bundled `hand_landmarker.task` model when available. If n
 - Python 3.10–3.12
 - [uv](https://docs.astral.sh/uv/)
 - A webcam
+
+On Debian or Ubuntu, the MediaPipe Tasks backend may require the system packages `libgles2` and `libegl1`.
